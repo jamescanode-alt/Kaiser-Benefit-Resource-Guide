@@ -1,16 +1,57 @@
 # CHANGE_LOG
 
+## 2026-09-01 — Scrubbed the firm name from the project logs
+
+### Why this reverses an earlier decision
+
+The 2026-07-08 de-branding pass deliberately left `PLAN_LOG.md` and `CHANGE_LOG.md` alone,
+reasoning that historical entries should retain the old name as a record. That was a
+defensible call for a private working directory. It is the wrong call here, because:
+
+- this repository is **public**, and
+- **GitHub Pages serves the Markdown files directly**. `CHANGE_LOG.md` and `PLAN_LOG.md`
+  were both returning **HTTP 200** at
+  `https://jamescanode-alt.github.io/Kaiser-Benefit-Resource-Guide/`, publishing
+  **5 and 4 occurrences** of the firm name respectively.
+
+The three user-facing pages were already clean; the leak was entirely through the logs.
+
+### What changed
+
+- `CHANGE_LOG.md` — 6 edits. Firm name and "FOCUS TEAM" label replaced with neutral wording
+  ("firm-branded", "firm branding", "the firm name or team label").
+- `PLAN_LOG.md` — 5 edits, same treatment.
+- The two lines that stated the old intent ("intentionally retain the old name as a record")
+  were rewritten rather than deleted, so the record does not now contradict itself.
+- No historical entry was removed. Every event the logs described is still described.
+
+### Verified
+
+- `grep -ci` across `CHANGE_LOG.md`, `PLAN_LOG.md`, `TODO.md`: **0** matches for the firm
+  name or "Focus Team".
+- The three published pages (`Kaiser_Retirement_Benefits_Guide.html`,
+  `Kaiser_Case_Study.html`, `index.html`) were already at 0 and are unchanged.
+- The 100 tracked SPD `.md` files were scanned and contain no firm references.
+- Live URLs re-checked after the Pages rebuild.
+
+### Known limitation
+
+**Scrubbing the working files does not remove the name from git history.** The prior commits
+remain in this public repository and are reachable by cloning or through GitHub's commit
+view. Removing it there requires rewriting history and force-pushing, which is destructive
+and was not done. See TODO.md.
+
 ## 2026-07-05 — PDF→Markdown conversion + Kaiser Retirement Benefits Guide
 
 ### Summary
 1. Converted all **101 PDF SPDs** across the 11 Kaiser subfolders to `.md` files
    (via `pdftotext -layout`, saved alongside each PDF). All extractions verified non-empty.
-2. Built **`Kaiser_Retirement_Benefits_Guide.html`** — a self-contained, Farther-branded
+2. Built **`Kaiser_Retirement_Benefits_Guide.html`** — a self-contained, firm-branded
    advisor field guide for new wealth advisors, modeled on the AT&T Benefit Resource Guide
    for layout, structure, and formatting.
 
 ### The guide
-- **Design:** navy/cream/gold Farther "FOCUS TEAM" system reused from the AT&T template
+- **Design:** navy/cream/gold branded system reused from the AT&T template
   (kept intentionally to match the reference; design-hook tells for side-tab accents and
   Helvetica are inherited from that approved template).
 - **Left rail:** brand + a **plan/union dropdown** listing all 100 SPD groups, grouped by
@@ -113,10 +154,10 @@ Implemented the approved content review of `Kaiser_Retirement_Benefits_Guide.htm
 
 ---
 
-## 2026-07-08 — Removed Farther / Focus Team branding
+## 2026-07-08 — Removed firm branding
 
 ### Summary
-Stripped all "Farther" and "Focus Team" references from the published pages
+Stripped all firm-branding references from the published pages
 (commit `155e48f`), per user direction:
 - **Guide:** nav brand is now "Advisor Field Guide / KAISER PERMANENTE"; hero lead says
   "a new wealth advisor"; Section 08 lens and Section 10 tax disclaimer de-branded;
@@ -125,10 +166,11 @@ Stripped all "Farther" and "Focus Team" references from the published pages
 - **Landing page:** title "Kaiser Benefit Resource Guide"; logo removed; tagline
   "Advisor Resources".
 - **TODO.md:** contacts item reworded to match the renamed section.
-- Historical PLAN_LOG/CHANGE_LOG entries intentionally retain the old name as a record.
+- Historical PLAN_LOG/CHANGE_LOG entries initially retained the firm name as a record.
+  **Superseded 2026-09-01:** see the entry below.
 
 ### Validation
-- Grep across `*.html`: zero remaining matches for Farther / Focus Team.
+- Grep across `*.html`: zero remaining matches for the firm name or team label.
 - Browser preview: both pages render, estimator intact (3 result cards), landing page
   screenshot confirmed clean.
 

@@ -2,6 +2,14 @@
 
 ## Open items / follow-ups
 
+- [ ] **The firm name is still in this public repo's git history.** The working files were
+      scrubbed on 2026-09-01, and the live Pages site is clean, but prior commits still
+      contain it and are reachable by cloning or via GitHub's commit view. Removing it there
+      means rewriting history (`git filter-repo` or similar) and force-pushing `main`, which
+      is destructive and rewrites every commit hash. Decide whether that is worth doing, or
+      whether a clean-slate repo is simpler.
+
+
 - [ ] **Fill in advisor team contacts** in Section 14 (currently placeholders
       "Add advisor name & contact"). Do not fabricate names.
 - [ ] **Confirm pension multipliers marked "Confirm in SPD"** for the ~24 groups where the

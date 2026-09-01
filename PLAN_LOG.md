@@ -2,7 +2,7 @@
 
 ## 2026-07-05 — Kaiser Retirement Benefits Guide (advisor field guide)
 
-**Task:** Build a single-file HTML "Kaiser Retirement Benefits Guide" for new Farther
+**Task:** Build a single-file HTML "Kaiser Retirement Benefits Guide" for new
 wealth advisors, using the AT&T Benefit Resource Guide
 (https://jamescanode-alt.github.io/ATT-Benefit-Resource-Guide/) as the template for
 layout, structure, and formatting. Left rail must include a dropdown of all plans/unions
@@ -30,7 +30,7 @@ each SPD.
   Stationary Engineers Local 39 = standalone multiemployer (Taft-Hartley) pension;
   Washington = Group Health Cooperative transition offsets.
 
-**Deliverable:** `Kaiser_Retirement_Benefits_Guide.html` (self-contained, Farther-branded,
+**Deliverable:** `Kaiser_Retirement_Benefits_Guide.html` (self-contained, firm-branded,
 navy/cream/gold design matching AT&T template) with:
 - Left rail: brand + plan/union dropdown (optgroups = regions, 100 options) + numbered nav.
 - Sections: landscape, eligibility/vesting, the pension formula, FAMC, early retirement /
@@ -82,11 +82,12 @@ deferred to TODO.
 
 ---
 
-## 2026-07-08 — Remove Farther / Focus Team branding
+## 2026-07-08 — Remove firm branding
 
-**Task:** Strip all "Farther" and "Focus Team" references from the two user-facing pages
+**Task:** Strip all firm-branding references from the two user-facing pages
 (`Kaiser_Retirement_Benefits_Guide.html`, `index.html`), replacing them with neutral
-advisor-guide branding. Historical log entries retain the old name as a record.
+advisor-guide branding. Historical log entries initially retained the firm name as a record;
+see the 2026-09-01 entry for why that was later reversed.
 
 **Files:** guide (nav brand, hero lead, Section 08 lens, Section 10 disclaimer,
 Section 14 contacts, footer), index.html (title, logo/tagline), TODO.md (contacts item).
