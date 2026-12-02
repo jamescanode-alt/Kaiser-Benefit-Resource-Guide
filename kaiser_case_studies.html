@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kaiser Permanente Advisor Case Studies: Test Your Plan Knowledge</title>
+<style>
+:root{
+  --cream:#F7F4E9;
+  --cream-deep:#EFE9D6;
+  --ink:#10243F;
+  --ink-soft:#33486A;
+  --blue:#1E55C0;
+  --blue-bright:#2E84D6;
+  --sky:#cfe1f5;
+  --gold:#C08A2D;
+  --gold-soft:#E4C98A;
+  --line:#D8D0BA;
+  --paper:#FDFCF6;
+  --good:#2E7D52;
+  --warn:#B5532A;
+  --kp:#0069A7;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--cream);
+  color:var(--ink);
+  font-family:Georgia,'Times New Roman',serif;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+.sans{font-family:'Helvetica Neue',Arial,sans-serif}
+
+/* ---------- Layout shell ---------- */
+.wrap{display:flex;max-width:1400px;margin:0 auto;min-height:100vh}
+nav.side{
+  width:262px;flex:0 0 262px;
+  position:sticky;top:0;align-self:flex-start;
+  height:100vh;overflow-y:auto;
+  background:var(--ink);
+  color:var(--cream);
+  padding:30px 0 60px;
+}
+nav.side .brand{padding:0 26px 22px}
+nav.side .brand .logo{font-size:22px;font-weight:bold;letter-spacing:.5px;color:#fff;font-family:Georgia,serif;line-height:1.25}
+nav.side .brand .team{font-family:'Helvetica Neue',Arial,sans-serif;font-size:10.5px;letter-spacing:4px;color:var(--gold-soft);margin-top:3px}
+nav.side .brand .sub{font-size:12px;color:#9fb4d4;margin-top:14px;line-height:1.5;font-family:'Helvetica Neue',Arial,sans-serif}
+nav.side .planpick{margin-top:16px}
+nav.side .planpick .pp-k{display:block;font-size:9.5px;letter-spacing:1.5px;text-transform:uppercase;color:#7d93b6;margin-bottom:5px;font-family:'Helvetica Neue',Arial,sans-serif}
+nav.side .planpick select{width:100%;padding:9px 30px 9px 11px;background-color:#163459;color:#fff;border:1px solid #24426b;border-radius:6px;font-family:'Helvetica Neue',Arial,sans-serif;font-size:12.5px;letter-spacing:.3px;cursor:pointer;-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path d='M0 0l5 6 5-6z' fill='%23E4C98A'/></svg>");background-repeat:no-repeat;background-position:right 11px center}
+nav.side .planpick select:hover{border-color:var(--gold)}
+nav.side .planpick select:focus{outline:none;border-color:var(--gold)}
+nav.side .navlabel{font-family:'Helvetica Neue',Arial,sans-serif;font-size:10px;letter-spacing:2.5px;color:#7d93b6;padding:18px 26px 8px;text-transform:uppercase}
+nav.side a.navitem{
+  display:block;padding:8px 26px 8px 26px;
+  color:#c6d4e8;text-decoration:none;font-size:14px;
+  font-family:'Helvetica Neue',Arial,sans-serif;
+  border-left:3px solid transparent;transition:.15s;
+}
+nav.side a.navitem .num{color:var(--gold-soft);font-size:11px;margin-right:9px;letter-spacing:1px}
+nav.side a.navitem .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#3a5680;margin-left:8px;vertical-align:middle}
+nav.side a.navitem .dot.done{background:#7bd8a4}
+nav.side a.navitem .dot.progress{background:var(--gold-soft)}
+nav.side a.navitem:hover{background:#163459;color:#fff}
+nav.side a.navitem.active{background:#163459;color:#fff;border-left-color:var(--gold)}
+
+main{flex:1;min-width:0;padding:0 0 40px}
+@media(max-width:980px){
+  nav.side{display:none}
+}
+
+/* ---------- Typography ---------- */
+.eyebrow{font-family:'Helvetica Neue',Arial,sans-serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:14px}
+h1{font-size:44px;line-height:1.1;font-weight:normal;letter-spacing:-.5px;margin-bottom:18px}
+h2{font-size:32px;line-height:1.13;font-weight:normal;letter-spacing:-.4px;margin-bottom:14px}
+h3{font-size:20px;font-weight:normal;margin:26px 0 10px;color:var(--ink)}
+p{margin-bottom:14px;font-size:16.5px}
+p.lead{font-size:19px;color:var(--ink-soft);line-height:1.55}
+a.inline{color:var(--blue)}
+strong{font-weight:bold}
+em{color:var(--ink-soft)}
+.small{font-size:13.5px;color:var(--ink-soft);font-family:'Helvetica Neue',Arial,sans-serif}
+.pn{font-family:'Helvetica Neue',Arial,sans-serif;font-size:11px;letter-spacing:2px;color:var(--gold);text-transform:uppercase}
+
+/* ---------- Hero ---------- */
+.hero{
+  background:linear-gradient(160deg,#10243F 0%,#16345b 60%,#1d4377 100%);
+  color:var(--cream);padding:64px 56px 54px;border-bottom:5px solid var(--gold);
+  position:relative;overflow:hidden;
+}
+.hero .eyebrow{color:var(--gold-soft)}
+.hero h1{color:#fff;max-width:700px}
+.hero p.lead{color:#cdddf2;max-width:660px}
+.hero .gear{position:absolute;right:-90px;top:-40px;width:380px;height:380px;border-radius:50%;
+  background:radial-gradient(circle at 40% 40%, rgba(46,132,214,.28), transparent 60%);pointer-events:none}
+.hero .meta{display:flex;gap:38px;margin-top:30px;flex-wrap:wrap;font-family:'Helvetica Neue',Arial,sans-serif}
+.hero .meta div span{display:block}
+.hero .meta .k{font-size:10.5px;letter-spacing:2px;color:#8fb0d6;text-transform:uppercase}
+.hero .meta .v{font-size:15px;color:#fff;margin-top:3px}
+.hero .backlink{display:inline-block;font-family:'Helvetica Neue',Arial,sans-serif;font-size:13px;color:var(--gold-soft);text-decoration:none;margin-bottom:20px;letter-spacing:.3px}
+.hero .backlink:hover{color:#fff}
+
+/* ---------- Content column ---------- */
+.col{max-width:900px;padding:52px 56px}
+@media(max-width:980px){.hero{padding:44px 24px 40px}.col{padding:40px 24px}}
+
+/* ---------- Directory ---------- */
+.howto{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0 6px}
+@media(max-width:720px){.howto{grid-template-columns:1fr}}
+.howto .h{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:16px 18px;border-top:4px solid var(--blue)}
+.howto .h.b{border-top-color:var(--gold)}
+.howto .h.c{border-top-color:var(--good)}
+.howto .h h4{font-family:'Helvetica Neue',Arial,sans-serif;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--ink-soft);margin-bottom:6px;font-weight:700}
+.howto .h p{font-size:13.5px;margin:0;color:var(--ink-soft);font-family:'Helvetica Neue',Arial,sans-serif}
+
+.progresswrap{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:26px 0;box-shadow:0 2px 14px rgba(16,36,63,.06)}
+.progresswrap .prow{display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-family:'Helvetica Neue',Arial,sans-serif}
+.progresswrap .ptxt{font-size:13.5px;color:var(--ink-soft)}
+.progresswrap .ptxt b{color:var(--ink);font-size:15px}
+.progresswrap .bar{flex:1;min-width:140px;height:8px;background:var(--cream-deep);border-radius:5px;overflow:hidden}
+.progresswrap .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-soft));width:0%;transition:width .4s}
+.progresswrap .resetall{margin-left:auto}
+
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 4px;font-family:'Helvetica Neue',Arial,sans-serif}
+.filters .fchip{font-size:12.5px;letter-spacing:.4px;padding:7px 16px;border-radius:22px;border:1px solid var(--line);background:var(--paper);color:var(--ink-soft);cursor:pointer;transition:.12s}
+.filters .fchip:hover{border-color:var(--blue)}
+.filters .fchip.active{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:600}
+
+.dirgroup{margin:30px 0}
+.dirgroup .gh{display:flex;align-items:baseline;gap:12px;margin-bottom:14px;border-bottom:2px solid var(--cream-deep);padding-bottom:8px}
+.dirgroup .gh .gt{font-size:22px}
+.dirgroup .gh .badge{font-family:'Helvetica Neue',Arial,sans-serif;font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;padding:3px 11px;border-radius:20px}
+.badge.pension{background:#e9f0fb;color:var(--blue)}
+.badge.planning{background:#fbf3e6;color:var(--gold)}
+.dirgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:720px){.dirgrid{grid-template-columns:1fr}}
+.dircard{background:var(--paper);border:1px solid var(--line);border-radius:11px;padding:20px 22px;display:flex;flex-direction:column;transition:.15s;border-top:4px solid var(--line)}
+.dircard.pension{border-top-color:var(--blue)}
+.dircard.planning{border-top-color:var(--gold)}
+.dircard:hover{box-shadow:0 4px 18px rgba(16,36,63,.10);transform:translateY(-2px)}
+.dircard .dc-top{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.dircard .dc-num{flex:0 0 34px;height:34px;border-radius:50%;background:var(--ink);color:var(--gold-soft);display:flex;align-items:center;justify-content:center;font-family:'Helvetica Neue',Arial,sans-serif;font-weight:700;font-size:14px}
+.dircard.done .dc-num{background:var(--good);color:#fff}
+.dircard .dc-stat{margin-left:auto;font-family:'Helvetica Neue',Arial,sans-serif;font-size:11px;letter-spacing:.6px;text-transform:uppercase;color:var(--ink-soft)}
+.dircard.done .dc-stat{color:var(--good);font-weight:700}
+.dircard h4{font-size:18px;font-weight:normal;line-height:1.25;margin-bottom:8px;color:var(--ink)}
+.dircard p{font-size:14px;color:var(--ink-soft);margin-bottom:12px}
+.dircard .concepts{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.dircard .concepts span{font-family:'Helvetica Neue',Arial,sans-serif;font-size:10.5px;letter-spacing:.6px;text-transform:uppercase;background:var(--cream-deep);color:var(--ink-soft);border-radius:20px;padding:2px 10px}
+.dircard .dc-go{margin-top:auto;align-self:flex-start;font-family:'Helvetica Neue',Arial,sans-serif;font-size:13px;font-weight:600;letter-spacing:.3px;padding:9px 18px;border-radius:8px;border:none;cursor:pointer;background:var(--ink);color:#fff;transition:.12s}
+.dircard .dc-go:hover{background:var(--blue)}
+
+/* ---------- Case modules ---------- */
+.casehost{padding:0 56px 40px;max-width:900px}
+@media(max-width:980px){.casehost{padding:0 24px 40px}}
+.case{background:var(--paper);border:1px solid var(--line);border-radius:12px;margin:26px 0;box-shadow:0 2px 14px rgba(16,36,63,.06);overflow:hidden;scroll-margin-top:14px}
+.chead{padding:22px 26px;display:flex;align-items:center;gap:16px;border-bottom:1px solid var(--line)}
+.chead .cnum{flex:0 0 46px;height:46px;border-radius:50%;background:var(--ink);color:var(--gold-soft);display:flex;align-items:center;justify-content:center;font-family:'Helvetica Neue',Arial,sans-serif;font-weight:700;font-size:16px}
+.case.done .chead .cnum{background:var(--good);color:#fff}
+.chead .ct{flex:1;min-width:0}
+.chead .ct .kicker{font-family:'Helvetica Neue',Arial,sans-serif;font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;margin-bottom:4px}
+.chead .ct .kicker.pension{color:var(--blue)}
+.chead .ct .kicker.planning{color:var(--gold)}
+.chead .ct h3{font-size:21px;font-weight:normal;line-height:1.22}
+.chead .ct .concepts{margin-top:7px;display:flex;gap:6px;flex-wrap:wrap}
+.chead .ct .concepts span{font-family:'Helvetica Neue',Arial,sans-serif;font-size:10.5px;letter-spacing:.8px;text-transform:uppercase;background:var(--cream-deep);color:var(--ink-soft);border-radius:20px;padding:2px 10px}
+.chead .cstat{font-family:'Helvetica Neue',Arial,sans-serif;font-size:11.5px;letter-spacing:1px;text-transform:uppercase;color:var(--ink-soft);white-space:nowrap;text-align:right}
+.case.done .chead .cstat{color:var(--good);font-weight:700}
+@media(max-width:640px){.chead{padding:16px 18px;flex-wrap:wrap}.chead .cstat{width:100%;text-align:left}}
+.cbody{padding:6px 26px 26px}
+@media(max-width:640px){.cbody{padding:6px 18px 20px}}
+
+/* client facts */
+.facts{background:var(--cream);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:18px 0}
+.facts .ftag{font-family:'Helvetica Neue',Arial,sans-serif;font-size:10.5px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-weight:700;display:block;margin-bottom:8px}
+.facts ul{list-style:none}
+.facts li{font-family:'Helvetica Neue',Arial,sans-serif;font-size:14px;color:var(--ink-soft);padding:3px 0 3px 18px;position:relative}
+.facts li::before{content:"\00b7";position:absolute;left:4px;color:var(--gold);font-weight:700}
+.facts li strong{color:var(--ink)}
+
+/* questions */
+.q{border-top:1px dashed var(--line);padding:20px 0 4px;margin-top:16px}
+.q .qlab{font-family:'Helvetica Neue',Arial,sans-serif;font-size:10.5px;letter-spacing:2px;text-transform:uppercase;color:var(--blue);font-weight:700}
+.q .qtext{font-size:17px;margin:8px 0 14px}
+.q .opts{display:flex;flex-direction:column;gap:8px}
+.q .opt{font-family:'Helvetica Neue',Arial,sans-serif;font-size:14.5px;text-align:left;padding:12px 16px;border:1px solid var(--line);background:#fff;border-radius:8px;cursor:pointer;color:var(--ink);line-height:1.45;transition:.12s}
+.q .opt:hover{border-color:var(--blue);background:#f4f8fe}
+.q .opt.wrong{border-color:var(--warn);background:#fbf0ea;color:var(--warn);cursor:not-allowed}
+.q .opt.right{border-color:var(--good);background:#eef6f1;color:var(--good);font-weight:700}
+.q .opt:disabled{cursor:not-allowed}
+.q .numrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-family:'Helvetica Neue',Arial,sans-serif}
+.q .numrow .pre{font-size:15px;color:var(--ink-soft)}
+.q .numrow input{width:180px;padding:11px 13px;border:1px solid var(--line);border-radius:8px;font-size:16px;font-family:'Helvetica Neue',Arial,sans-serif;text-align:right;background:#fff}
+.q .numrow input:focus{outline:none;border-color:var(--blue)}
+.q .numrow input.wrong{border-color:var(--warn);background:#fbf0ea}
+.q .numrow input.right{border-color:var(--good);background:#eef6f1;color:var(--good);font-weight:700}
+.btn{font-family:'Helvetica Neue',Arial,sans-serif;font-size:14px;font-weight:600;letter-spacing:.3px;padding:11px 22px;border-radius:8px;border:none;cursor:pointer;background:var(--ink);color:#fff;transition:.12s}
+.btn:hover{background:#1d3a63}
+.btn.gold{background:var(--gold);color:#10243F}
+.btn.gold:hover{background:#ad7b25;color:#fff}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink-soft)}
+.btn.ghost:hover{border-color:var(--warn);color:var(--warn)}
+.feedback{font-family:'Helvetica Neue',Arial,sans-serif;font-size:13.5px;margin-top:10px;padding:10px 14px;border-radius:8px}
+.feedback.bad{background:#fbf0ea;color:var(--warn);border:1px solid #e6c3b2}
+.feedback.hint{background:#fbf6ea;color:#8a6416;border:1px solid var(--gold-soft)}
+.explain{border-left:4px solid var(--good);background:#eef6f1;padding:15px 18px;margin:14px 0 6px;border-radius:0 8px 8px 0}
+.explain.revealed{border-left-color:var(--warn);background:#fbf0ea}
+.explain .etag{font-family:'Helvetica Neue',Arial,sans-serif;font-size:10.5px;letter-spacing:2px;text-transform:uppercase;font-weight:700;color:var(--good);display:block;margin-bottom:5px}
+.explain.revealed .etag{color:var(--warn)}
+.explain p{font-size:14.5px;margin-bottom:6px}
+.explain p:last-child{margin-bottom:0}
+.explain .ref{font-family:'Helvetica Neue',Arial,sans-serif;font-size:12.5px;margin-top:8px}
+.qnav{margin-top:14px}
+
+.q.answered .qtext{color:var(--ink-soft)}
+.q .youranswer{font-family:'Helvetica Neue',Arial,sans-serif;font-size:13.5px;color:var(--ink-soft);margin-bottom:4px}
+.q .youranswer b{color:var(--good)}
+.q.missed .youranswer b{color:var(--warn)}
+
+/* case complete strip */
+.casedone{margin-top:20px;background:var(--ink);color:#fff;border-radius:10px;padding:18px 22px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-family:'Helvetica Neue',Arial,sans-serif}
+.casedone .cd-t{flex:1;font-size:14.5px;min-width:200px}
+.casedone .cd-t b{color:var(--gold-soft)}
+.casedone .cd-score{font-family:Georgia,serif;font-size:30px;color:var(--gold-soft);line-height:1}
+
+/* footer */
+.foot{padding:44px 56px;background:var(--ink);color:#c6d4e8;font-family:'Helvetica Neue',Arial,sans-serif;font-size:13px;line-height:1.7}
+.foot .ftitle{color:#fff;font-size:15px;letter-spacing:1px;margin-bottom:8px;font-weight:600}
+.foot a{color:var(--gold-soft)}
+.foot .disc{margin-top:22px;font-size:11.5px;color:#7d93b6;border-top:1px solid #24426b;padding-top:18px}
+@media(max-width:980px){.foot{padding:36px 24px}}
+
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.shake{animation:shake .25s ease-in-out 2}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<nav class="side">
+  <div class="brand">
+    <div class="logo">Advisor Case Studies</div>
+    <div class="team">KAISER PERMANENTE</div>
+    <div class="sub">Knowledge check &middot; Pension mechanics &amp; retirement decisions</div>
+    <div class="planpick">
+      <div class="pp-k">Viewing</div>
+      <select id="planSel" aria-label="Choose a page" onchange="if(this.value)window.location.href=this.value;">
+        <option value="case-studies.html" selected>Advisor Case Studies</option>
+        <option value="Kaiser_Retirement_Benefits_Guide.html">Retirement Benefits Field Guide</option>
+      </select>
+    </div>
+  </div>
+  <div class="navlabel">Directory</div>
+  <a href="#directory" class="navitem"><span class="num">&#9656;</span>Case study directory</a>
+  <div class="navlabel">Pension Mechanics</div>
+  <a href="#p1" class="navitem" data-case="p1"><span class="num">P1</span>Three kinds of service<span class="dot"></span></a>
+  <a href="#p2" class="navitem" data-case="p2"><span class="num">P2</span>FAMC &amp; the overtime myth<span class="dot"></span></a>
+  <a href="#p3" class="navitem" data-case="p3"><span class="num">P3</span>Blended multipliers &amp; offsets<span class="dot"></span></a>
+  <a href="#p4" class="navitem" data-case="p4"><span class="num">P4</span>Early retirement &amp; the Rule of 75<span class="dot"></span></a>
+  <a href="#p5" class="navitem" data-case="p5"><span class="num">P5</span>Sick leave &amp; one more year<span class="dot"></span></a>
+  <div class="navlabel">Retirement Decisions</div>
+  <a href="#d1" class="navitem" data-case="d1"><span class="num">D1</span>Survivor options &amp; consent<span class="dot"></span></a>
+  <a href="#d2" class="navitem" data-case="d2"><span class="num">D2</span>The lump sum &amp; the rate clock<span class="dot"></span></a>
+  <a href="#d3" class="navitem" data-case="d3"><span class="num">D3</span>TSA 403(b) &amp; SSRP basics<span class="dot"></span></a>
+  <a href="#d4" class="navitem" data-case="d4"><span class="num">D4</span>The pre-65 healthcare gap<span class="dot"></span></a>
+  <a href="#d5" class="navitem" data-case="d5"><span class="num">D5</span>Roth conversions &amp; IRMAA<span class="dot"></span></a>
+  <div class="navlabel">Field Guide</div>
+  <a href="Kaiser_Retirement_Benefits_Guide.html" class="navitem"><span class="num">&#9656;</span>Retirement benefits guide</a>
+  <a href="Kaiser_Retirement_Benefits_Guide.html#estimator" class="navitem"><span class="num">&#9656;</span>Pension estimator</a>
+</nav>
+
+<main>
+
+<div class="hero">
+  <div class="gear"></div>
+  <a class="backlink" href="Kaiser_Retirement_Benefits_Guide.html">&larr; Back to the field guide</a>
+  <div class="eyebrow">Training &middot; Knowledge Check</div>
+  <h1>Advisor Case Studies: Prove You Know the Kaiser Permanente Plan</h1>
+  <p class="lead">Ten standalone client scenarios, five on the mechanics of the KP Retirement Plan pension and five on the retirement decisions around it, built around the rules and misconceptions that most often trip up advisors. Each case is its own module: pick any one, in any order, and work it like a first meeting.</p>
+  <div class="meta">
+    <div><span class="k">Format</span><span class="v">10 standalone cases &middot; 61 checkpoints</span></div>
+    <div><span class="k">Coverage</span><span class="v">KPRP pension, TSA 403(b), SSRP, retiree medical &amp; IRMAA</span></div>
+    <div><span class="k">Source</span><span class="v">The Kaiser field guide &amp; SPD library</span></div>
+  </div>
+</div>
+
+<section class="col" id="directory">
+  <div class="pn">Case study directory</div>
+  <h2>Choose a case and work it end to end</h2>
+  <p class="lead">Every module stands on its own. There is no fixed order and nothing is locked, start with the topic your next client is asking about.</p>
+
+  <div class="howto">
+    <div class="h"><h4>Read the client facts</h4><p>Each case opens with a profile. Everything you need is in the facts, or in the linked field-guide section if you want to look it up. Using the guide is encouraged; that is the real workflow.</p></div>
+    <div class="h b"><h4>Calculate or choose</h4><p>Numeric questions want a number ($ and % signs and commas are fine; rounding is OK). Multiple choice locks out wrong picks. A hint appears after a miss, and you can reveal a numeric answer after two misses.</p></div>
+    <div class="h c"><h4>Advance and review</h4><p>A correct answer shows the full reasoning with a link back to the guide. Within a case, each checkpoint unlocks the next. Finish a case to see your first-attempt score, and redo it anytime.</p></div>
+  </div>
+
+  <div class="progresswrap">
+    <div class="prow">
+      <div class="ptxt"><b id="pCases">0 of 10</b> cases complete</div>
+      <div class="bar"><i id="pBar"></i></div>
+      <div class="ptxt" id="pQ">0 of 61 checkpoints answered</div>
+      <button type="button" class="btn ghost resetall" id="resetAll">Reset all progress</button>
+    </div>
+  </div>
+
+  <div class="filters" id="filters">
+    <button type="button" class="fchip active" data-filter="all">All 10 cases</button>
+    <button type="button" class="fchip" data-filter="pension">Pension mechanics (5)</button>
+    <button type="button" class="fchip" data-filter="planning">Retirement decisions (5)</button>
+  </div>
+
+  <div id="dirHost"></div>
+
+  <p class="small" style="margin-top:20px">Scenarios and people here are fictional; the figures are the representative values used in the <a class="inline" href="Kaiser_Retirement_Benefits_Guide.html">Kaiser Permanente field guide</a> and simplify complex plan provisions. Multipliers, reduction factors, and savings-plan features vary by region and contract. Real client numbers always come from the Kaiser Permanente Retirement Center (KPRC), Vanguard, and the controlling SPD.</p>
+</section>
+
+<div class="casehost" id="cases"></div>
+
+</main>
+</div>
+
+<div class="foot">
+  <div class="ftitle">Kaiser Permanente Retirement Benefits &middot; Advisor Case Studies</div>
+  <div>A companion knowledge check to the <a href="Kaiser_Retirement_Benefits_Guide.html">Kaiser Permanente Retirement Benefits field guide</a>. Work these before client meetings, then keep the guide open during them.</div>
+  <div class="disc">
+    This material is for internal educational and training use by wealth advisors. Scenarios and people are fictional; figures are illustrative values drawn from the Kaiser Permanente field guide and the Summary Plan Descriptions in the project library and simplify complex plan provisions. Multipliers, early-retirement reduction factors, vesting rules, retiree-medical eligibility, savings-plan provisions, IRMAA thresholds, and dollar limits vary by region, collective bargaining agreement, and plan year and change over time. Nothing here is legal, tax, or investment advice or a promise of any benefit. Always verify a client's actual figures with the Kaiser Permanente Retirement Center, Vanguard, and the current SPD before advising.
+  </div>
+</div>
+
+<script>
+// ------------------------------------------------------------------
+// Guide-section reference links (open the relevant field-guide section)
+// ------------------------------------------------------------------
+const G = 'Kaiser_Retirement_Benefits_Guide.html';
+const R = {
+  elig:{href:G+'#eligibility',       label:'Field guide, Section 02: Eligibility & vesting'},
+  formula:{href:G+'#formula',        label:'Field guide, Section 03: The pension formula'},
+  famc:{href:G+'#famc',              label:'Field guide, Section 04: Final Average Monthly Compensation'},
+  early:{href:G+'#early',            label:'Field guide, Section 05: Early retirement & the Rule of 75'},
+  estimator:{href:G+'#estimator',    label:'Field guide, Section 06: Pension estimator'},
+  pay:{href:G+'#payment',            label:'Field guide, Section 07: How the pension gets paid'},
+  savings:{href:G+'#savings',        label:'Field guide, Section 08: The TSA 403(b) & Supplemental Savings'},
+  med:{href:G+'#retiree-med',        label:'Field guide, Section 09: Retiree medical & other post-employment benefits'},
+  irmaa:{href:G+'#irmaa',            label:'Field guide, Section 10: IRMAA & Roth planning'},
+  protect:{href:G+'#protections',    label:'Field guide, Section 12: Protections & rules to know'},
+};
+
+// ------------------------------------------------------------------
+// Case data. Question types: 'mc' {options:[{t,correct?,why?}]} and 'num' {answer,tol,pre,hint}.
+// ------------------------------------------------------------------
+const CASES = [
+/* ===================== PENSION MECHANICS ===================== */
+{
+  id:'p1', plan:'pension',
+  title:'Marisol and the three kinds of service',
+  blurb:'A part-time stretch counts one way for vesting and another way for the benefit. Untangle Years of Service from Credited Service.',
+  concepts:['Year of Service','Credited Service','Vesting'],
+  facts:[
+    '<strong>Marisol</strong>, age 41, unit secretary in a California union group with a <strong>1.45%</strong> multiplier; hired <strong>February 2021</strong>',
+    'Compensated hours by year: <strong>2021: 1,850</strong> &middot; <strong>2022: 2,080</strong> &middot; <strong>2023: 2,080</strong> &middot; <strong>2024: 1,200</strong> &middot; <strong>2025: 1,200</strong> (she went part-time to care for a parent)',
+    'Final Average Monthly Compensation (FAMC): <strong>$5,200</strong>',
+    'She asks: &ldquo;I&rsquo;ve only been part-time lately. Am I even vested?&rdquo;',
+  ],
+  questions:[
+    { type:'mc',
+      q:'Does 2024, with 1,200 compensated hours, count as a full Year of Service?',
+      options:[
+        {t:'No. A Year of Service requires 2,000 hours.', why:'2,000 hours is the threshold for a full year of <em>Credited Service</em>. A Year of Service needs only 1,000.'},
+        {t:'Yes. Any calendar year with 1,000 or more Hours of Service is a full Year of Service.', correct:true},
+        {t:'Only 60% of a Year of Service.', why:'Years of Service are not prorated. The 60% figure is what she earns in Credited Service, a different measure.'},
+      ],
+      explain:'A <strong>Year of Service</strong> is a calendar year (whole or part) with <strong>1,000+ Hours of Service</strong>. It controls participation, vesting, and early-retirement eligibility. Her 1,200-hour years count in full toward all three.',
+      ref:R.elig },
+    { type:'num',
+      q:'How many Years of Service does Marisol have at the end of 2025?',
+      pre:'Years:', answer:5, tol:0,
+      hint:'Count each calendar year with at least 1,000 Hours of Service, including her partial hire year.',
+      explain:'All five years from 2021 through 2025 clear 1,000 hours, including the partial hire year 2021 (1,850 hours). That is <strong>5 Years of Service</strong>.',
+      ref:R.elig },
+    { type:'num',
+      q:'How much Credited Service does she earn for 2024 alone?',
+      pre:'Years:', answer:0.6, tol:0.01,
+      hint:'A full year of Credited Service takes 2,000 compensated hours; below that, credit is proportional.',
+      explain:'1,200 &divide; 2,000 = <strong>0.6 years</strong>. Same year, same hours: a full Year of Service toward vesting, but only partial Credited Service toward the size of the pension.',
+      ref:R.elig },
+    { type:'num',
+      q:'Total her Credited Service for 2021 through 2025.',
+      pre:'Years:', answer:4.125, tol:0.01,
+      hint:'2021 is 1,850 &divide; 2,000. Years at 2,000+ hours count as 1.0. Add the two part-time years.',
+      explain:'0.925 + 1.0 + 1.0 + 0.6 + 0.6 = <strong>4.125 years</strong> of Credited Service, against 5 Years of Service. The gap between the two measures is the whole lesson of this case.',
+      ref:R.elig },
+    { type:'mc',
+      q:'So, is Marisol vested in her pension?',
+      options:[
+        {t:'No. She has only about 4.1 years of Credited Service, short of 5.', why:'Vesting is measured in Years of Service, not Credited Service.'},
+        {t:'Yes. Vesting requires 5 Years of Service (or age 65 while employed), and she has 5.', correct:true},
+        {t:'Not until age 65.', why:'Age 65 while employed is an alternative path. She already vested through service.'},
+      ],
+      explain:'The pension vests at <strong>5 Years of Service</strong>, or at age 65 while still employed. Marisol crossed it at the end of 2025. Mixing up the two service measures here would have told a vested client she had nothing.',
+      ref:R.elig },
+    { type:'num',
+      q:'Using her Credited Service to date, what monthly Single Life pension has she earned, payable at 65?',
+      pre:'$ / month:', answer:311.03, tol:1,
+      hint:'Multiplier &times; FAMC &times; Credited Service: 1.45% &times; $5,200 &times; 4.125.',
+      explain:'1.45% &times; $5,200 = $75.40 per year of Credited Service; &times; 4.125 = <strong>$311.03/month</strong> at 65. Small today, but vested and hers to keep, and it grows with every additional year.',
+      ref:R.formula },
+  ]
+},
+{
+  id:'p2', plan:'pension',
+  title:'Grace, the overtime myth, and the phase-down',
+  blurb:'FAMC is a base-pay rate, not a W-2. Find out what moves it, what does not, and what a part-time glide path really costs.',
+  concepts:['Monthly comp rate','Highest 60 months','Phase-down'],
+  facts:[
+    '<strong>Grace</strong>, age 61, RN in a California union group with a <strong>1.45%</strong> multiplier',
+    'Hourly base rate: <strong>$68</strong>',
+    'Final Average Monthly Compensation (FAMC) for her best 60 consecutive months: <strong>$11,500</strong>',
+    '<strong>26 years</strong> of Credited Service',
+    'Plans to work heavy overtime this year &ldquo;to pump up the pension&rdquo;, then drop to a 60% schedule for her last three years',
+  ],
+  questions:[
+    { type:'num',
+      q:'What is Grace&rsquo;s current monthly compensation rate for pension purposes?',
+      pre:'$ / month:', answer:11786.44, tol:2,
+      hint:'Hourly base rate &times; 173.33 standard monthly hours.',
+      explain:'$68 &times; 173.33 = <strong>$11,786.44</strong>. This is the figure the plan records each month: the rate of base pay for the first compensated hour, scaled to 173.33 hours.',
+      ref:R.famc },
+    { type:'mc',
+      q:'She works $25,000 of overtime this year. What does that do to her FAMC?',
+      options:[
+        {t:'Raises it by about $2,083 a month for the year it is earned.', why:'That treats FAMC as W-2 earnings averaged monthly. FAMC is built from the base-pay rate only.'},
+        {t:'Nothing. FAMC uses the base-pay rate, so overtime does not enter it.', correct:true},
+        {t:'Raises it by one-fifth of the overtime, since it is a 5-year average.', why:'Overtime never enters the 60-month average at all.'},
+      ],
+      explain:'FAMC is built from the <strong>base-pay rate</strong>, not overtime, bonuses, or shift differentials. Overtime helps her savings, not her pension. When a client asks whether to load up on overtime before retiring, that is the honest answer.',
+      ref:R.famc },
+    { type:'num',
+      q:'A $3/hour base-rate raise instead: by how much does it lift her monthly compensation rate?',
+      pre:'$ / month:', answer:520, tol:1,
+      hint:'$3 &times; 173.33.',
+      explain:'$3 &times; 173.33 = about <strong>$520/month</strong>, and that flows straight into the highest-60-month average. Base-rate raises and promotions move the pension; extra hours do not.',
+      ref:R.famc },
+    { type:'num',
+      q:'Compute Grace&rsquo;s unreduced age-65 pension today: 1.45% &times; $11,500 &times; 26 years.',
+      pre:'$ / month:', answer:4335.50, tol:2,
+      hint:'1.45% &times; $11,500 = $166.75 per year of Credited Service.',
+      explain:'$166.75 &times; 26 = <strong>$4,335.50/month</strong> as a Single Life Annuity at 65.',
+      ref:R.formula },
+    { type:'mc',
+      q:'She drops to a 60% schedule at the same hourly rate for her last three years. What happens?',
+      options:[
+        {t:'Her FAMC falls to about 60% of today&rsquo;s figure, cutting the pension sharply.', why:'FAMC is the highest 60 consecutive months of the base-pay rate. Her rate does not change, and her earlier full-time months still count.'},
+        {t:'FAMC is unchanged; she simply earns about 0.6 years of Credited Service a year instead of 1.0.', correct:true},
+        {t:'Nothing at all. Part-time years count as full Credited Service.', why:'Credited Service is proportional below 2,000 hours. At about 1,200 hours a year she earns about 0.6.'},
+      ],
+      explain:'Her <strong>rate</strong>, and so her FAMC, stays anchored to her highest 5-year stretch. What slows is <strong>Credited Service</strong>: about 0.6 a year instead of 1.0, so three phased years cost about <strong>1.2 years</strong> versus staying full-time.',
+      ref:R.famc },
+    { type:'num',
+      q:'Put a price on it: what do those 1.2 lost years of Credited Service cost her in monthly pension at 65?',
+      pre:'$ / month:', answer:200.10, tol:1,
+      hint:'1.45% &times; $11,500 &times; 1.2.',
+      explain:'$166.75 &times; 1.2 = <strong>about $200/month</strong> for life. For many clients, a modestly smaller pension in exchange for three easier years is a far better trade than they assumed when they thought part-time would &ldquo;wreck the average.&rdquo;',
+      ref:R.famc },
+  ]
+},
+{
+  id:'p3', plan:'pension',
+  title:'Kenji and the multiplier that is not one number',
+  blurb:'A long career can carry two multipliers, prior KP service can trigger an offset, and some groups do not use the formula at all.',
+  concepts:['Blended multiplier','Pension offset','Plan exceptions'],
+  facts:[
+    '<strong>Kenji</strong>, age 63, member of a California UFCW local whose contract uses <strong>1.45%</strong> today but calculates <strong>pre-November-2009 service at 1.5%</strong>',
+    'Credited Service: <strong>12.8 years</strong> before November 2009 and <strong>17.2 years</strong> since (30 total)',
+    'Final Average Monthly Compensation (FAMC): <strong>$6,500</strong>',
+    'Before joining Kaiser in California he worked <strong>four years at Group Health Cooperative in Washington</strong>',
+  ],
+  questions:[
+    { type:'mc',
+      q:'Which multiplier applies to Kenji&rsquo;s pension?',
+      options:[
+        {t:'1.45% on all 30 years, because that is his contract&rsquo;s current rate.', why:'Some contracts changed multipliers over time and keep the old rate for earlier service.'},
+        {t:'1.5% on all 30 years, because the higher rate is grandfathered.', why:'Only the pre-November-2009 service keeps 1.5%.'},
+        {t:'A blend: 1.5% on his pre-November-2009 service and 1.45% on service after.', correct:true},
+      ],
+      explain:'Long-tenured clients can have <strong>two rates stitched together</strong>. Each period of Credited Service is multiplied by the rate in effect for it, then the pieces are added.',
+      ref:R.formula },
+    { type:'num',
+      q:'Compute the pre-November-2009 piece: 1.5% &times; $6,500 &times; 12.8 years.',
+      pre:'$ / month:', answer:1248, tol:1,
+      hint:'1.5% &times; $6,500 = $97.50 per year.',
+      explain:'$97.50 &times; 12.8 = <strong>$1,248.00/month</strong>.',
+      ref:R.formula },
+    { type:'num',
+      q:'Now the post-November-2009 piece: 1.45% &times; $6,500 &times; 17.2 years.',
+      pre:'$ / month:', answer:1621.10, tol:1,
+      hint:'1.45% &times; $6,500 = $94.25 per year.',
+      explain:'$94.25 &times; 17.2 = <strong>$1,621.10/month</strong>.',
+      ref:R.formula },
+    { type:'num',
+      q:'What is Kenji&rsquo;s total unreduced age-65 pension, before any offset?',
+      pre:'$ / month:', answer:2869.10, tol:1,
+      hint:'Add the two pieces.',
+      explain:'$1,248.00 + $1,621.10 = <strong>$2,869.10/month</strong> as a Single Life Annuity at 65.',
+      ref:R.formula },
+    { type:'num',
+      q:'If you had used 1.45% on all 30 years, by how much per month would you have understated his pension?',
+      pre:'$ / month:', answer:41.60, tol:1,
+      hint:'1.45% &times; $6,500 &times; 30 = $2,827.50. Compare with the blended total.',
+      explain:'$2,869.10 &minus; $2,827.50 = <strong>$41.60/month</strong>, about $500 a year for life. Small per month, but it is the kind of error that erodes a client&rsquo;s trust in every other number you show them.',
+      ref:R.formula },
+    { type:'mc',
+      q:'What does his Group Health Cooperative service mean for the calculation?',
+      options:[
+        {t:'Nothing. Service at another employer never affects a KP pension.', why:'Group Health Cooperative service is one of the classic sources of a pension offset.'},
+        {t:'It adds four years of Credited Service at his current multiplier.', why:'Service does not transfer in that way. The concern is double-counting, not extra credit.'},
+        {t:'It may trigger a pension offset: his age-65 benefit can be reduced for overlapping service so it is not counted twice. Confirm with the KPRC.', correct:true},
+      ],
+      explain:'Clients who moved between KP regions or entities, or from <strong>Group Health Cooperative</strong>, frequently have an <strong>offset</strong>. Service and pay cannot count twice across KP plans. Always ask about prior Kaiser, Group Health, or trust-plan service.',
+      ref:R.formula },
+    { type:'mc',
+      q:'Kenji&rsquo;s sister is a Colorado Permanente Medical Group (CPMG) physician. Can you estimate her pension with the same formula?',
+      options:[
+        {t:'Yes, with the physician multiplier of 1.5%.', why:'CPMG physicians do not use the multiplier formula at all.'},
+        {t:'No. The CPMG physician plan is a cash balance plan, a hypothetical account rather than a FAMC formula.', correct:true},
+        {t:'Yes, but only after applying an offset.', why:'The issue is plan type, not an offset.'},
+      ],
+      explain:'A few groups sit outside the standard formula: the <strong>CPMG cash balance plan</strong>, the <strong>TPMG physician</strong> multi-plan structure, and the <strong>Stationary Engineers Local 39</strong> multiemployer pension. When you see one, set the standard formula aside and read that plan on its own terms.',
+      ref:R.formula },
+  ]
+},
+{
+  id:'p4', plan:'pension',
+  title:'Lorraine and the Rule of 75',
+  blurb:'Kaiser&rsquo;s early-retirement gate has two doors. Test who can start early, what it costs, and who the subsidized table does not cover.',
+  concepts:['55 with 15','Age + service &ge; 75','Reduction table'],
+  facts:[
+    '<strong>Lorraine</strong>, age 62, Salaried group with a <strong>1.5%</strong> multiplier; joined Kaiser at 49',
+    '<strong>13 Years of Service</strong> and 13 years of Credited Service; FAMC <strong>$8,000</strong>',
+    'Coworker <strong>Hal</strong>: age 58 with 12 Years of Service',
+    'Coworker <strong>Bea</strong>: age 55 with 15 Years of Service, telling everyone she can &ldquo;retire at 55 with my full pension&rdquo;',
+    'Representative reduction schedule: 65 = 100% &middot; 63 = 94% &middot; 62 = 91% &middot; 60 = 85% &middot; 59 = 80% &middot; 58 = 75% &middot; 57 = 70% &middot; 56 = 65% &middot; 55 = 60%',
+  ],
+  questions:[
+    { type:'mc',
+      q:'Lorraine has only 13 years. Does she qualify for Early Retirement?',
+      options:[
+        {t:'No. Early Retirement requires 15 Years of Service.', why:'15 years at 55 is one door. There is a second.'},
+        {t:'Yes. Age 62 plus 13 Years of Service equals 75, which meets the Rule of 75.', correct:true},
+        {t:'Only at 65.', why:'At 65 she would simply reach Normal Retirement. The question is whether she can start early now.'},
+      ],
+      explain:'The gate is <strong>age 55 with 15 Years of Service, or age + Years of Service &ge; 75</strong>. Unlike some employers&rsquo; rigid pairs, Kaiser&rsquo;s Rule of 75 really is a sum. Lorraine, a mid-career hire, gets through the second door.',
+      ref:R.early },
+    { type:'num',
+      q:'What is her unreduced pension at 65?',
+      pre:'$ / month:', answer:1560, tol:1,
+      hint:'1.5% &times; $8,000 &times; 13.',
+      explain:'1.5% &times; $8,000 = $120 per year; &times; 13 = <strong>$1,560/month</strong> as a Single Life Annuity at 65.',
+      ref:R.formula },
+    { type:'num',
+      q:'She commences at 62. What does she receive?',
+      pre:'$ / month:', answer:1419.60, tol:1,
+      hint:'Age 62 pays 91% of the age-65 benefit.',
+      explain:'$1,560 &times; 91% = <strong>$1,419.60/month</strong>, a permanent 9% reduction for starting three years early.',
+      ref:R.early },
+    { type:'mc',
+      q:'Hal is 58 with 12 Years of Service. If he retires now, does he qualify for Early Retirement?',
+      options:[
+        {t:'Yes, he is over 55.', why:'Age 55 alone is not enough; that door also needs 15 Years of Service.'},
+        {t:'No. He has fewer than 15 years, and 58 + 12 = 70 falls short of 75. Leaving now makes him Deferred Vested.', correct:true},
+        {t:'Yes, because he is vested.', why:'Vesting keeps the benefit; it does not open the Early Retirement door.'},
+      ],
+      explain:'Hal fails both doors. He is vested, so he keeps a <strong>Deferred Vested</strong> benefit, which generally waits until 65 or takes a steeper actuarial cut where an earlier start is allowed at all.',
+      ref:R.early },
+    { type:'num',
+      q:'If Hal keeps working, in how many more whole years does he first qualify for Early Retirement?',
+      pre:'Years:', answer:3, tol:0,
+      hint:'Each year adds one to his age and one to his service. Test both doors year by year.',
+      explain:'After 2 years he is 60 with 14 (sum 74): not yet. After <strong>3 years</strong> he is 61 with 15, which clears both doors (sum 76, and 15 years past 55). Three years changes which reduction table applies for the rest of his life.',
+      ref:R.early },
+    { type:'mc',
+      q:'Bea (55, 15 years) says she will &ldquo;retire at 55 with my full pension.&rdquo; What do you tell her?',
+      options:[
+        {t:'Correct. Meeting the gate at 55 makes the pension unreduced.', why:'Eligibility to start early is not the same as an unreduced benefit.'},
+        {t:'She can start at 55, but at 60% of her age-65 benefit: a 40% cut, permanently.', correct:true},
+        {t:'She cannot start until 65.', why:'She meets the 55-with-15 door, so she may start early. It will be reduced.'},
+      ],
+      explain:'Many clients hear &ldquo;eligible at 55&rdquo; as &ldquo;full pension at 55.&rdquo; The Rule of 75 and the 55/15 door control <strong>whether</strong> a client can start early; the age table controls <strong>how much</strong> is cut. At 55 that is 40%, for life.',
+      ref:R.early },
+    { type:'mc',
+      q:'A former employee left Kaiser at 50 with 10 years. At 60, can you quote him 85% from the same table?',
+      options:[
+        {t:'Yes. The table applies to everyone at 60.', why:'The table is the subsidized schedule for people who qualified for Early Retirement and retired from active employment.'},
+        {t:'No. As a Deferred Vested participant he typically faces a steeper actuarial reduction, or must wait until 65. Confirm the basis with the KPRC.', correct:true},
+        {t:'Yes, but only if he has 15 years by then.', why:'He stopped earning service when he left. His status was fixed then.'},
+      ],
+      explain:'Quoting the subsidized table to a former employee can <strong>overstate the benefit by a wide margin</strong>. Before quoting any early-start number, confirm with the KPRC which reduction basis applies to the client&rsquo;s status.',
+      ref:R.early },
+  ]
+},
+{
+  id:'p5', plan:'pension',
+  title:'Omar, unused sick leave, and one more year',
+  blurb:'Between-age factors, a quiet sick-leave credit, and the value of one more year of work. Put dollars on each before the client decides.',
+  concepts:['Interpolation','Sick-leave credit','Milestone math'],
+  facts:[
+    '<strong>Omar</strong>, age 61, Hawaii local with a <strong>1.4%</strong> multiplier; qualifies for Early Retirement',
+    '<strong>28 years</strong> of Credited Service; FAMC <strong>$7,400</strong>',
+    '<strong>1,400 hours</strong> of unused sick leave; his group converts unused sick leave to Credited Service at termination',
+    'Reduction factors: 60 = 85% &middot; 62 = 91% (ages in between are interpolated)',
+    'He plans to use up his sick leave in his last few months',
+  ],
+  questions:[
+    { type:'num',
+      q:'What is Omar&rsquo;s unreduced age-65 pension today, before any sick-leave credit?',
+      pre:'$ / month:', answer:2900.80, tol:1,
+      hint:'1.4% &times; $7,400 &times; 28.',
+      explain:'1.4% &times; $7,400 = $103.60 per year; &times; 28 = <strong>$2,900.80/month</strong>.',
+      ref:R.formula },
+    { type:'num',
+      q:'If he commences at exactly 61, what is his monthly pension?',
+      pre:'$ / month:', answer:2552.70, tol:2,
+      hint:'61 sits halfway between 60 (85%) and 62 (91%), so the factor is 88%.',
+      explain:'$2,900.80 &times; 88% = <strong>$2,552.70/month</strong>. Interpolating matters: using the age-60 factor would understate him by about $87 a month.',
+      ref:R.early },
+    { type:'num',
+      q:'If he keeps his 1,400 hours of sick leave instead of using it, how much Credited Service does it add?',
+      pre:'Years:', answer:0.7, tol:0.01,
+      hint:'2,000 hours equals one year of Credited Service.',
+      explain:'1,400 &divide; 2,000 = <strong>0.7 years</strong> of additional Credited Service.',
+      ref:R.elig },
+    { type:'num',
+      q:'What does that 0.7 years add to his age-65 pension each month?',
+      pre:'$ / month:', answer:72.52, tol:1,
+      hint:'1.4% &times; $7,400 &times; 0.7.',
+      explain:'$103.60 &times; 0.7 = <strong>about $72.52/month</strong> at 65, for life. Burning the hours down on the way out would have thrown that away.',
+      ref:R.elig },
+    { type:'mc',
+      q:'What conditions apply to the sick-leave conversion in groups that offer it?',
+      options:[
+        {t:'Any employee, any balance, at any time.', why:'The credit is tied to termination, vesting, and a minimum balance.'},
+        {t:'The employee must be vested and terminate with at least 250 hours of unused sick leave.', correct:true},
+        {t:'Only employees with 30+ years of service.', why:'There is no 30-year requirement. Vesting and a 250-hour minimum are the gates.'},
+      ],
+      explain:'In many KP groups, a <strong>vested</strong> employee who terminates with <strong>at least 250 hours</strong> of unused sick leave has those hours converted to Credited Service. Flag it before a client spends the balance down. It is real money, but not a reason to delay an otherwise-right retirement date.',
+      ref:R.elig },
+    { type:'num',
+      q:'Ignoring sick leave, compare one more year of work: 29 years starting at 62 versus 28 years starting at 61. How much more per month does he get?',
+      pre:'$ / month:', answer:181.30, tol:2,
+      hint:'At 62: 1.4% &times; $7,400 &times; 29 &times; 91%. Subtract the age-61 figure from checkpoint 2.',
+      explain:'$3,004.40 &times; 91% = $2,734.00, versus $2,552.70: <strong>about $181/month more</strong> for life, roughly a 7% permanent raise before any FAMC growth. Run the calculation in both directions whenever a client is within a year of a milestone, then let the client decide with the number in front of them.',
+      ref:R.estimator },
+  ]
+},
+
+/* ===================== RETIREMENT DECISIONS ===================== */
+{
+  id:'d1', plan:'planning',
+  title:'Yvonne chooses how the pension is paid',
+  blurb:'A permanent choice with a federal default. Work through the survivor options, the consent rule, and what each one leaves behind.',
+  concepts:['50% J&S default','Spousal consent','Survivor amounts'],
+  facts:[
+    '<strong>Yvonne</strong>, age 64, retiring this year; Single Life Annuity quote: <strong>$3,200/month</strong>',
+    'Married to <strong>Carl</strong>, 67, who has Social Security but <strong>no pension of his own</strong>',
+    'KPRC joint quotes: <strong>50% J&amp;S: $2,900/month</strong> &middot; <strong>75% J&amp;S: $2,750/month</strong> (illustrative)',
+    'She leans toward the Single Life Annuity &ldquo;because it pays the most&rdquo;',
+  ],
+  questions:[
+    { type:'mc',
+      q:'If Yvonne does nothing, which form of payment applies?',
+      options:[
+        {t:'Single Life Annuity.', why:'That is the default only for unmarried participants.'},
+        {t:'50% Joint &amp; Survivor annuity with Carl.', correct:true},
+        {t:'A lump sum.', why:'A lump sum is never the default for a married participant.'},
+      ],
+      explain:'For a married participant, federal law makes the <strong>50% Joint &amp; Survivor</strong> annuity the default, and the spouse is entitled to it.',
+      ref:R.pay },
+    { type:'mc',
+      q:'What does she need to elect the Single Life Annuity instead?',
+      options:[
+        {t:'Nothing; she simply checks the box.', why:'Giving up the spouse&rsquo;s survivor right needs the spouse&rsquo;s consent.'},
+        {t:'Carl&rsquo;s written, notarized consent, generally within 90 days before payments begin.', correct:true},
+        {t:'Approval from the KPRC.', why:'The plan administers the election, but the consent required is the spouse&rsquo;s.'},
+      ],
+      explain:'Electing anything other than the 50% J&amp;S, whether single life, a different J&amp;S percentage, or a lump sum, requires <strong>written, notarized spousal consent</strong>, generally within <strong>90 days</strong> before payments begin.',
+      ref:R.pay },
+    { type:'num',
+      q:'Under the 50% J&amp;S, what would Carl receive each month if Yvonne dies first?',
+      pre:'$ / month:', answer:1450, tol:1,
+      hint:'50% of her joint-annuity payment.',
+      explain:'50% &times; $2,900 = <strong>$1,450/month</strong> for Carl&rsquo;s life. Under the Single Life Annuity he would receive nothing.',
+      ref:R.pay },
+    { type:'num',
+      q:'Under the 75% J&amp;S, what would Carl receive?',
+      pre:'$ / month:', answer:2062.50, tol:1,
+      hint:'75% of $2,750.',
+      explain:'75% &times; $2,750 = <strong>$2,062.50/month</strong>. Yvonne gives up $150/month more than the 50% option while she lives, to leave Carl $612.50/month more if she dies first.',
+      ref:R.pay },
+    { type:'mc',
+      q:'Two years into retirement Yvonne wants to switch from the 50% J&amp;S to Single Life. Can she?',
+      options:[
+        {t:'Yes, with Carl&rsquo;s notarized consent.', why:'Consent governs the election before payments start, not a change afterward.'},
+        {t:'No. The form of payment and the beneficiary are locked once payments begin.', correct:true},
+        {t:'Yes, once each year at open enrollment.', why:'Pension elections have no open-enrollment window. The choice is permanent.'},
+      ],
+      explain:'The choice is <strong>permanent</strong>. That is why it belongs early in the planning conversation, not in the week the paperwork is due. Note too that none of the forms carries an inflation adjustment.',
+      ref:R.pay },
+    { type:'mc',
+      q:'For this couple, which factor should weigh most in the single-life versus joint decision?',
+      options:[
+        {t:'Which option pays the highest monthly amount today.', why:'That ignores what happens to the household if Yvonne dies first.'},
+        {t:'Carl&rsquo;s own resources: with no pension of his own, he would lose her income entirely under a Single Life Annuity.', correct:true},
+        {t:'The current level of interest rates.', why:'Rates move lump sums, not the choice between annuity forms.'},
+      ],
+      explain:'When a spouse has little guaranteed income of their own, the survivor protection is often worth more than the higher single-life payment. Compare the J&amp;S levels against the cost of life insurance, and document the reasoning either way.',
+      ref:R.pay },
+  ]
+},
+{
+  id:'d2', plan:'planning',
+  title:'Ivan, the lump sum, and the rate clock',
+  blurb:'The lump sum is a present value that moves with interest rates. Learn which way, what it gives up, and how to take it cleanly.',
+  concepts:['Segment rates','PBGC','20% withholding'],
+  facts:[
+    '<strong>Ivan</strong>, age 65, single, retiring with a Single Life Annuity quote of <strong>$3,000/month</strong>',
+    'Lump-sum quote at the current plan rates: <strong>$400,000</strong>',
+    'IRS segment rates have risen since the plan last set its conversion basis, and the plan&rsquo;s next rate reset is three months away',
+    'He plans to have the check sent to him and deposit it into an IRA himself',
+  ],
+  questions:[
+    { type:'mc',
+      q:'If the conversion rates rise at the next reset, what happens to his lump sum?',
+      options:[
+        {t:'It grows, because higher rates mean more money.', why:'A lump sum discounts future payments. A higher discount rate produces a smaller present value.'},
+        {t:'It shrinks. The lump sum moves inversely to the conversion rates.', correct:true},
+        {t:'It is unaffected; the lump sum is fixed at retirement.', why:'The lump sum is recalculated using the rates that apply to the commencement date.'},
+      ],
+      explain:'The lump sum is the actuarial <strong>present value</strong> of the annuity, converted using IRS segment rates. <strong>Rates up, lump sum down.</strong> Even a one-point move can change a large lump sum by tens of thousands of dollars.',
+      ref:R.pay },
+    { type:'mc',
+      q:'Does the rate reset change his $3,000 monthly annuity?',
+      options:[
+        {t:'Yes, it falls along with the lump sum.', why:'Only the conversion to a lump sum is rate-sensitive.'},
+        {t:'No. The monthly annuity is untouched; only the lump-sum conversion moves.', correct:true},
+      ],
+      explain:'The annuity is set by the formula. The rates matter only when turning it into a single payment. Knowing which number is rate-sensitive keeps the timing conversation focused.',
+      ref:R.pay },
+    { type:'mc',
+      q:'What is the right next step on timing?',
+      options:[
+        {t:'Wait past the reset; the lump sum always grows with time.', why:'If rates have risen, waiting past the reset can shrink the quote even as the annuity accrues.'},
+        {t:'Ask the KPRC which rates apply and request quotes for commencement dates on each side of the reset, then compare in dollars.', correct:true},
+        {t:'Estimate the change yourself from published segment rates.', why:'Confirm the plan&rsquo;s specific rate basis and reset schedule with the KPRC rather than estimating.'},
+      ],
+      explain:'Get quotes on both sides of the reset. A rate-driven difference can justify moving a start date by a few months, but it should not override the bigger suitability question of annuity versus lump sum.',
+      ref:R.pay },
+    { type:'mc',
+      q:'Which protection does Ivan give up by taking the lump sum?',
+      options:[
+        {t:'None; the IRA is insured the same way.', why:'An IRA is not covered by the PBGC.'},
+        {t:'The PBGC guarantee that insures the defined-benefit pension up to legal limits.', correct:true},
+        {t:'His Social Security benefit.', why:'Social Security is unaffected by his pension election.'},
+      ],
+      explain:'The pension is federally insured by the <strong>Pension Benefit Guaranty Corporation</strong> up to legal limits. Taking a lump sum forfeits this guarantee, and shifts longevity and market risk to the client.',
+      ref:R.protect },
+    { type:'num',
+      q:'If the $400,000 is paid directly to Ivan, how much federal tax is withheld?',
+      pre:'$:', answer:80000, tol:0,
+      hint:'Mandatory withholding on an eligible distribution paid to the participant is 20%.',
+      explain:'20% &times; $400,000 = <strong>$80,000</strong> withheld. To roll over the full amount he would have to replace that $80,000 from other money within 60 days, or it becomes taxable.',
+      ref:R.pay },
+    { type:'mc',
+      q:'What is the cleaner way to move the money?',
+      options:[
+        {t:'Take the check and deposit it within 60 days.', why:'That path triggers the 20% withholding and the cash-flow scramble.'},
+        {t:'A direct rollover to an IRA or other eligible plan: no withholding, tax deferral preserved.', correct:true},
+        {t:'Take it as cash and buy an annuity.', why:'That makes the whole amount taxable this year.'},
+      ],
+      explain:'A <strong>direct rollover</strong> avoids withholding and preserves tax deferral. Set it up before the distribution paperwork is filed. RMDs will apply later to a pre-tax rollover.',
+      ref:R.pay },
+  ]
+},
+{
+  id:'d3', plan:'planning',
+  title:'Jasmine&rsquo;s first 90 days in the savings plans',
+  blurb:'Auto-enrollment, free employer money, and the two windows to undo an election. Then the career-stage Roth question.',
+  concepts:['Auto-enrollment','SSRP','Roth vs pre-tax'],
+  facts:[
+    '<strong>Jasmine</strong>, age 26, new hire in a Salaried group; annual pay <strong>$72,000</strong>',
+    'Her group offers the Supplemental Savings &amp; Retirement Plan (SSRP) at <strong>5% of eligible pay</strong>',
+    'She was auto-enrolled in the TSA 403(b) and never made an election',
+    'It is now <strong>60 days after her hire date</strong>; her first payroll deduction was <strong>40 days ago</strong>',
+  ],
+  questions:[
+    { type:'mc',
+      q:'What is her TSA contribution under auto-enrollment?',
+      options:[
+        {t:'6% pre-tax from day one.', why:'6% is where auto-escalation stops, not where it starts.'},
+        {t:'2% pre-tax, increasing 1% a year until it reaches 6%.', correct:true},
+        {t:'Nothing until she makes an election.', why:'New hires are auto-enrolled unless they opt out.'},
+      ],
+      explain:'New hires are auto-enrolled at <strong>2% pre-tax</strong>, auto-escalating <strong>1% a year to 6%</strong>, invested in the plan&rsquo;s default (QDIA) unless she chooses otherwise.',
+      ref:R.savings },
+    { type:'num',
+      q:'How many annual increases until her auto-escalation reaches the 6% ceiling?',
+      pre:'Years:', answer:4, tol:0,
+      hint:'From 2% to 6% in 1% steps.',
+      explain:'2% &rarr; 3% &rarr; 4% &rarr; 5% &rarr; 6%: <strong>4 increases</strong>. Note that 6% is a default ceiling, not a target; contributions can run from 1% to 75% of pay up to the IRS limit.',
+      ref:R.savings },
+    { type:'num',
+      q:'What does Kaiser contribute to her SSRP over a full year?',
+      pre:'$ / year:', answer:3600, tol:0,
+      hint:'5% of $72,000.',
+      explain:'5% &times; $72,000 = <strong>$3,600 a year</strong> of employer money, layered on top of the pension.',
+      ref:R.savings },
+    { type:'mc',
+      q:'Does she have to contribute to the TSA to receive the SSRP contribution?',
+      options:[
+        {t:'Yes, it is a match on her contributions.', why:'In the Salaried SPD the SSRP is an automatic employer contribution, not a match.'},
+        {t:'No. Where offered, Kaiser contributes automatically with no employee contribution required, and she is 100% vested.', correct:true},
+        {t:'Only after five years of service.', why:'The Salaried SPD describes the SSRP as 100% vested. Confirm per group.'},
+      ],
+      explain:'Where offered, the SSRP is <strong>free retirement money</strong>: an automatic employer contribution with no employee contribution required. Whether a group has it, and at what percentage, is set by its savings-plan SPD and bargaining agreement.',
+      ref:R.savings },
+    { type:'mc',
+      q:'Jasmine wants to undo auto-enrollment and get her money back. Can she?',
+      options:[
+        {t:'No. The 45-day opt-out window has closed.', why:'The 45-day window has passed, but there is a second window.'},
+        {t:'Yes. The 45-day opt-out has passed, but she is within 90 days of her first deduction, so she can cancel and have the auto-enrollment contributions refunded.', correct:true},
+        {t:'Yes, at any time, with a full refund.', why:'After the 90-day window, participation continues until she changes it, and money already contributed stays in the plan.'},
+      ],
+      explain:'Two windows: <strong>45 days from hire</strong> to opt out or change the election, and <strong>90 days from the first deduction</strong> to cancel and get a refund. She is past the first, inside the second. Usually the better advice is to keep saving and adjust the rate or Roth election instead.',
+      ref:R.savings },
+    { type:'mc',
+      q:'Early in her career and in a lower bracket, how should Jasmine usually lean on pre-tax versus Roth?',
+      options:[
+        {t:'Pre-tax, because a deduction is always worth more.', why:'A deduction is worth little in a low bracket.'},
+        {t:'Roth: pay tax now at a low rate and let decades of growth come out tax-free, without adding to MAGI later.', correct:true},
+        {t:'It makes no difference.', why:'The comparison of today&rsquo;s rate with the expected rate in retirement is the whole decision.'},
+      ],
+      explain:'Career stage is usually the best proxy. <strong>Early career, lower bracket: lean Roth.</strong> Peak-earning years: lean pre-tax. Roth dollars also do not add to MAGI in retirement, which helps with IRMAA and Social Security taxation later.',
+      ref:R.savings },
+    { type:'mc',
+      q:'What makes a Roth 403(b) withdrawal qualified (tax-free)?',
+      options:[
+        {t:'Any withdrawal after age 55.', why:'Roth qualification has its own age and holding-period rules.'},
+        {t:'The account is at least 5 years old and she is 59&frac12; (or disabled or deceased).', correct:true},
+        {t:'Any withdrawal of contributions, at any time.', why:'That describes Roth IRA ordering rules loosely, not the qualified-distribution test.'},
+      ],
+      explain:'Qualified tax-free withdrawals need a <strong>5-year</strong> account and age <strong>59&frac12;</strong> (or disability or death). In-plan Roth conversions are available but create taxable income in the conversion year, paid from outside the plan.',
+      ref:R.savings },
+  ]
+},
+{
+  id:'d4', plan:'planning',
+  title:'Ruth and the pre-65 healthcare gap',
+  blurb:'For an early retiree, health coverage can outweigh the pension math. Size the gap, find the rules, and check the protections in place.',
+  concepts:['Retiree medical','Pre-65 cost','Spousal & QDRO rules'],
+  facts:[
+    '<strong>Ruth</strong>, age 59, wants to retire this year; her husband <strong>Leo</strong>, 61, is covered on her Kaiser plan',
+    'Neither is Medicare-eligible until 65',
+    'Planning estimate for individual coverage: <strong>$1,500 per person per month</strong> until each reaches 65',
+    'She has a large TSA 403(b) balance and has named her sister as beneficiary',
+  ],
+  questions:[
+    { type:'mc',
+      q:'Where do you confirm Ruth&rsquo;s retiree-medical eligibility and any subsidy?',
+      options:[
+        {t:'In the pension section of her SPD, next to the early-retirement rules.', why:'Retiree medical is governed separately from the pension.'},
+        {t:'In the governing health-and-welfare SPD and the current bargaining agreement.', correct:true},
+        {t:'It is the same for every Kaiser employee.', why:'Eligibility, cost-sharing, and subsidies vary widely by region and contract, and have been reduced for newer hires.'},
+      ],
+      explain:'Retiree medical has its own age-and-service rules, separate from the pension, and they change over time. <strong>Verify, don&rsquo;t assume.</strong>',
+      ref:R.med },
+    { type:'num',
+      q:'Without any group coverage, what is the household&rsquo;s total individual-market cost until each spouse reaches 65?',
+      pre:'$:', answer:180000, tol:0,
+      hint:'Ruth has 6 years to 65; Leo has 4. Multiply each by 12 months and $1,500.',
+      explain:'Ruth: 6 &times; 12 &times; $1,500 = $108,000. Leo: 4 &times; 12 &times; $1,500 = $72,000. Total <strong>$180,000</strong>. That is why the pre-65 gap is often the biggest number in an early-retirement plan, and why even unsubsidized group access can beat the open market.',
+      ref:R.med },
+    { type:'mc',
+      q:'Ruth learns she is three months short of a retiree-medical eligibility milestone in her SPD. What is the risk of leaving now?',
+      options:[
+        {t:'A slightly higher premium.', why:'Missing an eligibility milestone can mean no access at all, not just a higher price.'},
+        {t:'She can lose access to the group retiree plan entirely, often a six-figure decision. Map it before she gives notice.', correct:true},
+        {t:'None, as long as she is vested in the pension.', why:'Pension vesting and retiree-medical eligibility are separate tests.'},
+      ],
+      explain:'A client who leaves a few months short of a retiree-medical milestone can lose access entirely. Against a $180,000 gap, three more months of work is often the easiest money in the plan.',
+      ref:R.med },
+    { type:'mc',
+      q:'Ruth named her sister as beneficiary of her TSA 403(b). What does Leo have a right to?',
+      options:[
+        {t:'Nothing; the beneficiary form controls.', why:'In the savings plans, a spouse has a right that a beneficiary form alone cannot override.'},
+        {t:'Generally 50% of the account at Ruth&rsquo;s death, unless Leo signed a notarized waiver.', correct:true},
+        {t:'100% of the account automatically.', why:'The spousal right in the savings plans is generally 50%, unless waived.'},
+      ],
+      explain:'Under the savings plans, a spouse is generally entitled to <strong>50% of the account at death</strong> unless a <strong>notarized waiver</strong> is on file. Beneficiary designations live on Vanguard&rsquo;s system; check them against the client&rsquo;s intent.',
+      ref:R.protect },
+    { type:'mc',
+      q:'Ruth&rsquo;s adult son is divorcing and asks whether his ex-spouse can get part of his Kaiser pension. What applies?',
+      options:[
+        {t:'No. Pension benefits can never be assigned.', why:'There is one major exception for divorce.'},
+        {t:'A Qualified Domestic Relations Order (QDRO) can assign part of the pension or savings account to a former spouse.', correct:true},
+        {t:'Only the savings account can be divided, never the pension.', why:'A QDRO can reach both.'},
+      ],
+      explain:'Benefits otherwise cannot be assigned, pledged, or reached by creditors, but a <strong>QDRO</strong> can divide the pension or savings account in divorce.',
+      ref:R.protect },
+  ]
+},
+{
+  id:'d5', plan:'planning',
+  title:'Walt and June and the December conversion',
+  blurb:'Pension income, 403(b) withdrawals, and Roth conversions all feed MAGI. Size a conversion that fills the bracket without tripping IRMAA.',
+  concepts:['IRMAA cliff','Two-year lookback','Bracket filling'],
+  facts:[
+    '<strong>Walt</strong> (68) and <strong>June</strong> (67), married filing jointly, both enrolled in Medicare',
+    'Walt&rsquo;s Kaiser pension plus their other income puts projected MAGI at <strong>$190,000</strong> for this year',
+    'For this exercise, the first IRMAA tier begins above <strong>$218,000 MAGI</strong> for joint filers (illustrative; always pull the current table)',
+    'It is December, and they want to convert part of Walt&rsquo;s pre-tax 403(b) rollover IRA to Roth',
+  ],
+  questions:[
+    { type:'num',
+      q:'What is the largest conversion they can do without exceeding the first IRMAA threshold?',
+      pre:'$:', answer:28000, tol:0,
+      hint:'Threshold minus projected MAGI.',
+      explain:'$218,000 &minus; $190,000 = <strong>$28,000</strong>. In practice, leave a buffer below that for surprise income such as late capital-gain distributions.',
+      ref:R.irmaa },
+    { type:'mc',
+      q:'They convert $30,000 instead, landing MAGI at $220,000. What is the effect?',
+      options:[
+        {t:'A small surcharge on the $2,000 over the line.', why:'IRMAA is not prorated.'},
+        {t:'Both spouses pay the full first-tier surcharge on Part B and Part D for a year, because IRMAA is a cliff and applies per person.', correct:true},
+        {t:'Nothing; IRMAA only applies to single filers.', why:'Joint filers have their own thresholds, and both Medicare-enrolled spouses pay.'},
+      ],
+      explain:'Crossing a threshold by even $1 triggers the <strong>full surcharge</strong> for that tier, and for a married couple <strong>both</strong> enrolled spouses pay it. The tax on the extra $2,000 is trivial; the premium cost is many times larger.',
+      ref:R.irmaa },
+    { type:'mc',
+      q:'Which year&rsquo;s Medicare premiums would this conversion affect?',
+      options:[
+        {t:'Next year&rsquo;s.', why:'IRMAA looks back further than one year.'},
+        {t:'The premiums two years from now, because IRMAA uses a two-year lookback.', correct:true},
+        {t:'This year&rsquo;s, retroactively.', why:'Premiums are set from MAGI two years prior, not adjusted retroactively.'},
+      ],
+      explain:'This year&rsquo;s premium is set by MAGI from <strong>two years ago</strong>. Model a conversion&rsquo;s effect two years forward, not just the current-year tax.',
+      ref:R.irmaa },
+    { type:'mc',
+      q:'For a Kaiser client who retired early, when is the conversion window often most attractive?',
+      options:[
+        {t:'After Social Security and RMDs begin, when income is highest.', why:'Conversions stacked on top of peak income cost more in tax and IRMAA.'},
+        {t:'In the low-income years between retiring and the start of Social Security and RMDs.', correct:true},
+        {t:'Only in the year of retirement.', why:'The window can span several years, and the year of retirement often still carries a full salary.'},
+      ],
+      explain:'The gap between retiring and the onset of Social Security and RMDs is often a stretch of unusually low taxable income. &ldquo;Fill the bracket,&rdquo; and once within two years of Medicare, stop short of the next IRMAA tier.',
+      ref:R.irmaa },
+    { type:'mc',
+      q:'Before retiring, Walt considered an in-plan Roth conversion inside his 403(b). How is that taxed?',
+      options:[
+        {t:'Tax-free, because it stays inside the plan.', why:'Moving pre-tax money to Roth always creates taxable income.'},
+        {t:'It creates taxable income in the conversion year, and the tax must be paid from outside the plan.', correct:true},
+        {t:'Taxed only when withdrawn.', why:'That is how pre-tax money works. The conversion itself is the taxable event.'},
+      ],
+      explain:'In-plan Roth conversions are available but create <strong>taxable income in the conversion year</strong>, with the tax paid from outside the plan. Evaluate them with the client and their tax professional; advisors do not provide tax advice.',
+      ref:R.savings },
+  ]
+},
+];
+
+// ------------------------------------------------------------------
+// Engine: every case is a standalone module (no locking). Within a
+// case, checkpoints reveal one at a time. Progress persists locally.
+// ------------------------------------------------------------------
+const TOTALQ = CASES.reduce((n,c)=>n+c.questions.length,0);
+const STORE = 'kaiser-cases-v1';
+
+const state = {
+  results: CASES.map(c=>c.questions.map(()=>null)), // {firstTry,revealed,tries}
+  cur:     CASES.map(()=>0),                        // active checkpoint index per case
+  attempts:CASES.map(c=>c.questions.map(()=>0)),
+  filter:'all',
+};
+
+function save(){
+  try{ localStorage.setItem(STORE, JSON.stringify({results:state.results,cur:state.cur})); }catch(e){}
+}
+function load(){
+  try{
+    const raw=localStorage.getItem(STORE); if(!raw) return;
+    const d=JSON.parse(raw);
+    if(d && Array.isArray(d.results) && d.results.length===CASES.length){
+      CASES.forEach((c,ci)=>{
+        if(Array.isArray(d.results[ci]) && d.results[ci].length===c.questions.length){
+          state.results[ci]=d.results[ci];
+        }
+      });
+    }
+    if(d && Array.isArray(d.cur) && d.cur.length===CASES.length){ state.cur=d.cur.slice(); }
+  }catch(e){}
+}
+
+const casesHost=document.getElementById('cases');
+const dirHost=document.getElementById('dirHost');
+
+const caseDone   = ci => state.results[ci].every(r=>r!==null);
+const caseAnswered = ci => state.results[ci].filter(r=>r!==null).length;
+const caseScore  = ci => state.results[ci].filter(r=>r&&r.firstTry).length;
+function totalAnswered(){ let n=0; state.results.forEach(c=>c.forEach(r=>{if(r)n++;})); return n; }
+function casesComplete(){ return CASES.filter((c,i)=>caseDone(i)).length; }
+
+function refLink(ref){
+  return '<div class="ref">Review: <a class="inline" href="'+ref.href+'" target="_blank" rel="noopener">'+ref.label+'</a></div>';
+}
+function fmtAnswer(q){
+  const n=q.answer;
+  return (Number.isInteger(n)?n.toLocaleString('en-US'):n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:3}));
+}
+function parseNum(v){
+  const cleaned=String(v).replace(/[$,%\s,]/g,'');
+  if(cleaned==='') return NaN;
+  return parseFloat(cleaned);
+}
+
+/* ---------- Directory ---------- */
+function statusText(ci){
+  if(caseDone(ci)) return caseScore(ci)+' / '+CASES[ci].questions.length+' first try';
+  const a=caseAnswered(ci);
+  return a>0 ? ('In progress · '+a+'/'+CASES[ci].questions.length) : 'Not started';
+}
+function renderDirectory(){
+  dirHost.innerHTML='';
+  const groups=[
+    {plan:'pension',  name:'Pension Mechanics',    badge:'KP Retirement Plan'},
+    {plan:'planning', name:'Retirement Decisions', badge:'Payout · Savings · Health'},
+  ];
+  groups.forEach(g=>{
+    if(state.filter!=='all' && state.filter!==g.plan) return;
+    const wrap=document.createElement('div'); wrap.className='dirgroup'; wrap.dataset.plan=g.plan;
+    wrap.innerHTML='<div class="gh"><span class="gt">'+g.name+'</span><span class="badge '+g.plan+'">'+g.badge+'</span></div>';
+    const grid=document.createElement('div'); grid.className='dirgrid';
+    CASES.forEach((c,ci)=>{
+      if(c.plan!==g.plan) return;
+      const card=document.createElement('div');
+      card.className='dircard '+c.plan+(caseDone(ci)?' done':'');
+      card.innerHTML=
+        '<div class="dc-top"><div class="dc-num">'+(caseDone(ci)?'✓':c.id.toUpperCase())+'</div>'+
+        '<div class="dc-stat">'+statusText(ci)+'</div></div>'+
+        '<h4>'+c.title+'</h4>'+
+        '<p>'+c.blurb+'</p>'+
+        '<div class="concepts">'+c.concepts.map(k=>'<span>'+k+'</span>').join('')+'</div>'+
+        '<button type="button" class="dc-go" data-go="'+ci+'">'+(caseAnswered(ci)>0 && !caseDone(ci) ? 'Resume this case →' : caseDone(ci) ? 'Review this case →' : 'Open this case →')+'</button>';
+      grid.appendChild(card);
+    });
+    wrap.appendChild(grid);
+    dirHost.appendChild(wrap);
+  });
+  dirHost.querySelectorAll('[data-go]').forEach(b=>{
+    b.addEventListener('click',()=>{
+      const ci=+b.dataset.go;
+      const el=document.getElementById(CASES[ci].id);
+      if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+    });
+  });
+  // progress readouts
+  document.getElementById('pCases').textContent=casesComplete()+' of '+CASES.length;
+  const a=totalAnswered();
+  document.getElementById('pQ').textContent=a+' of '+TOTALQ+' checkpoints answered';
+  document.getElementById('pBar').style.width=(a/TOTALQ*100)+'%';
+  // sidebar dots
+  CASES.forEach((c,ci)=>{
+    const link=document.querySelector('nav.side a[data-case="'+c.id+'"]');
+    if(!link) return;
+    const dot=link.querySelector('.dot');
+    dot.className='dot'+(caseDone(ci)?' done':(caseAnswered(ci)>0?' progress':''));
+  });
+}
+
+/* ---------- Case rendering ---------- */
+function renderAnsweredQ(ci,qi){
+  const q=CASES[ci].questions[qi];
+  const r=state.results[ci][qi];
+  const div=document.createElement('div');
+  div.className='q answered'+(r.firstTry?'':' missed');
+  let yourTxt;
+  if(r.revealed) yourTxt='<b>Revealed</b> after two misses';
+  else if(r.firstTry) yourTxt='<b>Correct on the first attempt</b>';
+  else yourTxt='<b>Correct after '+r.tries+' attempts</b>';
+  let ansTxt = q.type==='num' ? ((q.pre?q.pre+' ':'')+fmtAnswer(q)) : q.options.find(o=>o.correct).t;
+  div.innerHTML=
+    '<div class="qlab">Checkpoint '+(qi+1)+' of '+CASES[ci].questions.length+'</div>'+
+    '<div class="qtext">'+q.q+'</div>'+
+    '<div class="youranswer">'+yourTxt+' &middot; Answer: <strong>'+ansTxt+'</strong></div>'+
+    '<div class="explain'+(r.revealed?' revealed':'')+'"><span class="etag">'+(r.revealed?'Answer revealed':'Why')+'</span><p>'+q.explain+'</p>'+refLink(q.ref)+'</div>';
+  return div;
+}
+
+function renderActiveQ(ci,qi,container){
+  const q=CASES[ci].questions[qi];
+  const div=document.createElement('div');
+  div.className='q';
+  div.id=CASES[ci].id+'-q'+qi;
+  div.innerHTML='<div class="qlab">Checkpoint '+(qi+1)+' of '+CASES[ci].questions.length+'</div><div class="qtext">'+q.q+'</div>';
+
+  const finish=(firstTry,revealed,tries)=>{
+    state.results[ci][qi]={firstTry:firstTry,revealed:revealed,tries:tries};
+    state.attempts[ci][qi]=0;
+    save();
+    advance(ci,qi,div,q,revealed);
+  };
+
+  if(q.type==='mc'){
+    const opts=document.createElement('div'); opts.className='opts';
+    q.options.forEach(o=>{
+      const b=document.createElement('button');
+      b.type='button'; b.className='opt'; b.innerHTML=o.t;
+      b.addEventListener('click',()=>{
+        if(b.disabled) return;
+        state.attempts[ci][qi]++;
+        if(o.correct){
+          b.classList.add('right');
+          opts.querySelectorAll('.opt').forEach(x=>x.disabled=true);
+          finish(state.attempts[ci][qi]===1,false,state.attempts[ci][qi]);
+        } else {
+          b.classList.add('wrong','shake'); b.disabled=true;
+          const fb=document.createElement('div'); fb.className='feedback bad';
+          fb.innerHTML=o.why||'Not quite. Look again at the facts.';
+          b.insertAdjacentElement('afterend',fb);
+        }
+      });
+      opts.appendChild(b);
+    });
+    div.appendChild(opts);
+  } else {
+    const row=document.createElement('div'); row.className='numrow';
+    if(q.pre){const p=document.createElement('span');p.className='pre';p.innerHTML=q.pre;row.appendChild(p);}
+    const input=document.createElement('input');
+    input.type='text'; input.inputMode='decimal'; input.setAttribute('aria-label','Your answer'); input.placeholder='Your answer';
+    const check=document.createElement('button'); check.type='button'; check.className='btn'; check.textContent='Check';
+    row.appendChild(input); row.appendChild(check);
+    div.appendChild(row);
+    const fbHost=document.createElement('div'); div.appendChild(fbHost);
+
+    const tryCheck=()=>{
+      if(input.disabled) return;
+      const v=parseNum(input.value);
+      fbHost.innerHTML='';
+      if(isNaN(v)){ fbHost.innerHTML='<div class="feedback hint">Enter a number. $ signs, commas, and % are fine.</div>'; return; }
+      state.attempts[ci][qi]++;
+      if(Math.abs(v-q.answer)<=q.tol+1e-9){
+        input.classList.remove('wrong'); input.classList.add('right'); input.disabled=true; check.disabled=true;
+        finish(state.attempts[ci][qi]===1,false,state.attempts[ci][qi]);
+      } else {
+        input.classList.add('wrong','shake'); setTimeout(()=>input.classList.remove('shake'),600);
+        let msg='<div class="feedback bad">Not it. Check the setup and try again.</div>';
+        if(state.attempts[ci][qi]>=1 && q.hint) msg+='<div class="feedback hint"><strong>Hint:</strong> '+q.hint+'</div>';
+        fbHost.innerHTML=msg;
+        if(state.attempts[ci][qi]>=2){
+          const rv=document.createElement('button'); rv.type='button'; rv.className='btn ghost'; rv.style.marginTop='10px';
+          rv.textContent='Reveal the answer';
+          rv.addEventListener('click',()=>{
+            input.value=fmtAnswer(q); input.disabled=true; check.disabled=true; input.classList.remove('wrong'); fbHost.innerHTML='';
+            finish(false,true,state.attempts[ci][qi]);
+          });
+          fbHost.appendChild(rv);
+        }
+      }
+    };
+    check.addEventListener('click',tryCheck);
+    input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();tryCheck();}});
+  }
+  container.appendChild(div);
+  return div;
+}
+
+function advance(ci,qi,qDiv,q,revealed){
+  const r=state.results[ci][qi];
+  const ex=document.createElement('div');
+  ex.className='explain'+(revealed?' revealed':'');
+  ex.innerHTML='<span class="etag">'+(revealed?'Answer revealed':(r.firstTry?'Correct':'Correct (attempt '+r.tries+')'))+'</span><p>'+q.explain+'</p>'+refLink(q.ref);
+  qDiv.appendChild(ex);
+
+  const lastQ = qi===CASES[ci].questions.length-1;
+  const nav=document.createElement('div'); nav.className='qnav';
+  const btn=document.createElement('button'); btn.type='button'; btn.className='btn gold';
+  btn.textContent = lastQ ? 'Finish case · see your score' : 'Next checkpoint';
+  btn.addEventListener('click',()=>{
+    if(!lastQ){ state.cur[ci]=qi+1; }
+    save();
+    renderCaseInto(ci);
+    renderDirectory();
+    const target = lastQ ? document.getElementById(CASES[ci].id) : document.getElementById(CASES[ci].id+'-q'+(qi+1));
+    if(target) setTimeout(()=>target.scrollIntoView({behavior:'smooth',block:lastQ?'start':'center'}),60);
+  });
+  nav.appendChild(btn);
+  qDiv.appendChild(nav);
+}
+
+function buildCase(ci){
+  const c=CASES[ci];
+  const card=document.createElement('div');
+  card.className='case'+(caseDone(ci)?' done':'');
+  card.id=c.id;
+  card.dataset.plan=c.plan;
+  const stat = caseDone(ci) ? (caseScore(ci)+' / '+c.questions.length+' first try') : (caseAnswered(ci)>0?'In progress':'Not started');
+  card.innerHTML=
+    '<div class="chead">'+
+      '<div class="cnum">'+(caseDone(ci)?'✓':c.id.toUpperCase())+'</div>'+
+      '<div class="ct"><div class="kicker '+c.plan+'">'+(c.plan==='pension'?'Pension Mechanics':'Retirement Decisions')+'</div>'+
+      '<h3>'+c.title+'</h3>'+
+      '<div class="concepts">'+c.concepts.map(k=>'<span>'+k+'</span>').join('')+'</div></div>'+
+      '<div class="cstat">'+stat+'</div>'+
+    '</div>'+
+    '<div class="cbody"></div>';
+  fillCaseBody(card.querySelector('.cbody'),ci);
+  return card;
+}
+
+function fillCaseBody(body,ci){
+  const c=CASES[ci];
+  body.innerHTML='';
+  const facts=document.createElement('div'); facts.className='facts';
+  facts.innerHTML='<span class="ftag">Client facts</span><ul>'+c.facts.map(f=>'<li>'+f+'</li>').join('')+'</ul>';
+  body.appendChild(facts);
+
+  const done=caseDone(ci);
+  const upto = done ? c.questions.length : Math.min(state.cur[ci], c.questions.length);
+  for(let qi=0; qi<upto; qi++){ body.appendChild(renderAnsweredQ(ci,qi)); }
+  if(!done && state.cur[ci]<c.questions.length){ renderActiveQ(ci,state.cur[ci],body); }
+
+  if(done){
+    const score=caseScore(ci);
+    const strip=document.createElement('div'); strip.className='casedone';
+    strip.innerHTML='<div class="cd-score">'+score+' / '+c.questions.length+'</div>'+
+      '<div class="cd-t">Case complete. You answered <b>'+score+' of '+c.questions.length+'</b> checkpoints correctly on the first attempt.</div>';
+    const redo=document.createElement('button'); redo.type='button'; redo.className='btn ghost'; redo.textContent='Redo this case';
+    redo.addEventListener('click',()=>{
+      state.results[ci]=c.questions.map(()=>null);
+      state.cur[ci]=0; state.attempts[ci]=c.questions.map(()=>0);
+      save(); renderCaseInto(ci); renderDirectory();
+      document.getElementById(c.id).scrollIntoView({behavior:'smooth',block:'start'});
+    });
+    strip.appendChild(redo);
+    body.appendChild(strip);
+  }
+}
+
+function renderCaseInto(ci){
+  const existing=document.getElementById(CASES[ci].id);
+  const fresh=buildCase(ci);
+  if(existing) existing.replaceWith(fresh);
+}
+
+function renderAllCases(){
+  casesHost.innerHTML='';
+  CASES.forEach((c,ci)=>{
+    const card=buildCase(ci);
+    if(state.filter!=='all' && state.filter!==c.plan) card.style.display='none';
+    casesHost.appendChild(card);
+  });
+}
+
+function applyFilter(){
+  document.querySelectorAll('#cases .case').forEach(el=>{
+    el.style.display=(state.filter==='all'||state.filter===el.dataset.plan)?'':'none';
+  });
+  renderDirectory();
+}
+
+/* ---------- Wire-up ---------- */
+document.getElementById('filters').querySelectorAll('.fchip').forEach(chip=>{
+  chip.addEventListener('click',()=>{
+    document.querySelectorAll('#filters .fchip').forEach(c=>c.classList.remove('active'));
+    chip.classList.add('active');
+    state.filter=chip.dataset.filter;
+    applyFilter();
+  });
+});
+document.getElementById('resetAll').addEventListener('click',()=>{
+  state.results=CASES.map(c=>c.questions.map(()=>null));
+  state.cur=CASES.map(()=>0);
+  state.attempts=CASES.map(c=>c.questions.map(()=>0));
+  save(); renderAllCases(); renderDirectory();
+  document.getElementById('directory').scrollIntoView({behavior:'smooth',block:'start'});
+});
+
+// nav active-state highlight
+(function(){
+  const links=[...document.querySelectorAll('nav.side a.navitem[href^="#"]')];
+  const secmap=links.map(a=>({a,el:document.querySelector(a.getAttribute('href'))})).filter(x=>x.el);
+  const obs=new IntersectionObserver(es=>{
+    es.forEach(e=>{ if(e.isIntersecting){ const id='#'+e.target.id; links.forEach(l=>l.classList.toggle('active',l.getAttribute('href')===id)); } });
+  },{rootMargin:'-40% 0px -55% 0px'});
+  secmap.forEach(x=>obs.observe(x.el));
+})();
+
+load();
+renderAllCases();
+renderDirectory();
+</script>
+</body>
+</html>
