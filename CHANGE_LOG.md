@@ -1,5 +1,15 @@
 # CHANGE_LOG
 
+## 2026-12-16 — Completed the early-commencement reduction table (Section 05)
+
+The table in Section 05 skipped ages 64 and 61. Checked against the Northern California
+Salaried SPD (January 2020, p. 95), the stated source: it lists every age from 55 to 65.
+Added **64 → 97%** and **61 → 88%**. The other nine rows already matched the SPD. The
+pension estimator's `TABLE` already had all 11 ages, so its results don't change.
+
+Open item: about 19 SPDs (e.g. NorCal/SoCal UHW, NorCal CNA, NW L28/L49, GA UFCW) use a
+steeper schedule (50% at 55, 95% at 64) that the guide doesn't show yet. See TODO.
+
 ## 2026-09-01 — Scrubbed the firm name from the project logs
 
 ### Why this reverses an earlier decision
